@@ -1,0 +1,53 @@
+created:
+    - app/Http/Controllers/PatientController.php
+    - app/Http/Controllers/DentistController.php
+    - app/Http/Controllers/ServiceController.php
+    - app/Http/Controllers/AppointmentController.php
+    - database/factories/PatientFactory.php
+    - database/factories/DentistFactory.php
+    - database/factories/ServiceFactory.php
+    - database/factories/AppointmentFactory.php
+    - database/migrations/2026_01_05_004209_create_patients_table.php
+    - database/migrations/2026_01_05_004210_create_dentists_table.php
+    - database/migrations/2026_01_05_004211_create_services_table.php
+    - database/migrations/2026_01_05_004212_create_appointments_table.php
+    - database/migrations/2026_01_05_004213_create_appointment_service_table.php
+    - app/Models/Patient.php
+    - app/Models/Dentist.php
+    - app/Models/Service.php
+    - app/Models/Appointment.php
+    - tests/Feature/Http/Controllers/PatientControllerTest.php
+    - tests/Feature/Http/Controllers/DentistControllerTest.php
+    - tests/Feature/Http/Controllers/ServiceControllerTest.php
+    - tests/Feature/Http/Controllers/AppointmentControllerTest.php
+    - app/Http/Requests/PatientStoreRequest.php
+    - app/Http/Requests/PatientUpdateRequest.php
+    - app/Http/Requests/DentistStoreRequest.php
+    - app/Http/Requests/DentistUpdateRequest.php
+    - app/Http/Requests/ServiceStoreRequest.php
+    - app/Http/Requests/ServiceUpdateRequest.php
+    - app/Http/Requests/AppointmentStoreRequest.php
+    - app/Http/Requests/AppointmentUpdateRequest.php
+    - resources/views/patient/index.blade.php
+    - resources/views/patient/create.blade.php
+    - resources/views/patient/show.blade.php
+    - resources/views/patient/edit.blade.php
+    - resources/views/dentist/index.blade.php
+    - resources/views/dentist/create.blade.php
+    - resources/views/dentist/show.blade.php
+    - resources/views/dentist/edit.blade.php
+    - resources/views/service/index.blade.php
+    - resources/views/service/create.blade.php
+    - resources/views/service/show.blade.php
+    - resources/views/service/edit.blade.php
+    - resources/views/appointment/index.blade.php
+    - resources/views/appointment/create.blade.php
+    - resources/views/appointment/show.blade.php
+    - resources/views/appointment/edit.blade.php
+updated:
+    - routes/web.php
+models:
+    Patient: { first_name: string, last_name: string, jmbg: 'string:13 unique', phone: 'string:30 nullable', relationships: { hasMany: Appointment } }
+    Dentist: { first_name: string, last_name: string, specialization: 'string:100 nullable', phone: 'string:30 nullable', relationships: { hasMany: Appointment } }
+    Service: { name: 'string:120', description: 'text nullable', price_rsd: integer, relationships: { belongsToMany: Appointment } }
+    Appointment: { scheduled_at: datetime, status: 'enum:scheduled,arrived,completed,canceled default:scheduled', notes: 'text nullable', paid_at: 'datetime nullable', relationships: { belongsTo: 'Patient, Dentist', belongsToMany: Service } }

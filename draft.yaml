@@ -1,0 +1,42 @@
+models:
+  Patient:
+    first_name: string
+    last_name: string
+    jmbg: string:13 unique
+    phone: string:30 nullable
+    relationships:
+      hasMany: Appointment
+
+  Dentist:
+    first_name: string
+    last_name: string
+    specialization: string:100 nullable
+    phone: string:30 nullable
+    relationships:
+      hasMany: Appointment
+
+  Service:
+    name: string:120
+    description: text nullable
+    price_rsd: integer
+    relationships:
+      belongsToMany: Appointment
+
+  Appointment:
+    scheduled_at: datetime
+    status: enum:scheduled,arrived,completed,canceled default:scheduled
+    notes: text nullable
+    paid_at: datetime nullable
+    relationships:
+      belongsTo: Patient, Dentist
+      belongsToMany: Service
+
+controllers:
+  Patient:
+    resource: web
+  Dentist:
+    resource: web
+  Service:
+    resource: web
+  Appointment:
+    resource: web

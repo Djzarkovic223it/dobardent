@@ -18,3 +18,12 @@ Route::middleware('auth')->group(function () {
 });
 
 require __DIR__.'/auth.php';
+
+
+Route::resource('patients', App\Http\Controllers\PatientController::class);
+
+Route::resource('dentists', App\Http\Controllers\DentistController::class);
+
+Route::resource('services', App\Http\Controllers\ServiceController::class);
+
+Route::resource('appointments', App\Http\Controllers\AppointmentController::class);
