@@ -8,18 +8,25 @@ use Illuminate\Database\Seeder;
 
 class DatabaseSeeder extends Seeder
 {
-    use WithoutModelEvents;
-
     /**
      * Seed the application's database.
      */
     public function run(): void
     {
-        // User::factory(10)->create();
-
+        //Admin korisnik
         User::factory()->create([
-            'name' => 'Test User',
-            'email' => 'test@example.com',
+            'name' => 'Admin',
+            'email' => 'admin@dobardent.test',
+            'role' => 'admin',
+            'password' => bcrypt('password'),
+        ]);
+
+        //Ostali semenčar-eri aplikacije
+        $this->call([
+            PatientSeeder::class,
+            DentistSeeder::class,
+            ServiceSeeder::class,
+            AppointmentSeeder::class,
         ]);
     }
 }
