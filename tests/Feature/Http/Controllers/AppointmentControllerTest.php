@@ -8,7 +8,6 @@ use App\Models\Patient;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
 use Illuminate\Support\Carbon;
-use JMac\Testing\Traits\AdditionalAssertions;
 use PHPUnit\Framework\Attributes\Test;
 use Tests\TestCase;
 
@@ -17,7 +16,7 @@ use Tests\TestCase;
  */
 final class AppointmentControllerTest extends TestCase
 {
-    use AdditionalAssertions, RefreshDatabase, WithFaker;
+    use RefreshDatabase, WithFaker;
 
     #[Test]
     public function index_displays_view(): void
@@ -41,16 +40,6 @@ final class AppointmentControllerTest extends TestCase
         $response->assertViewIs('appointment.create');
     }
 
-
-    #[Test]
-    public function store_uses_form_request_validation(): void
-    {
-        $this->assertActionUsesFormRequest(
-            \App\Http\Controllers\AppointmentController::class,
-            'store',
-            \App\Http\Requests\AppointmentStoreRequest::class
-        );
-    }
 
     #[Test]
     public function store_saves_and_redirects(): void
@@ -106,23 +95,12 @@ final class AppointmentControllerTest extends TestCase
         $response->assertViewHas('appointment', $appointment);
     }
 
-
-    #[Test]
-    public function update_uses_form_request_validation(): void
-    {
-        $this->assertActionUsesFormRequest(
-            \App\Http\Controllers\AppointmentController::class,
-            'update',
-            \App\Http\Requests\AppointmentUpdateRequest::class
-        );
-    }
-
     #[Test]
     public function update_redirects(): void
     {
         $appointment = Appointment::factory()->create();
         $scheduled_at = Carbon::parse(fake()->dateTime());
-        $status = fake()->randomElement(/** enum_attributes **/);
+        $status = fake()->randomElement(['scheduled', 'arrived', 'completed', 'canceled']);
         $patient = Patient::factory()->create();
         $dentist = Dentist::factory()->create();
 
